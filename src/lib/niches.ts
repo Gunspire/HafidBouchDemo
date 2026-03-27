@@ -14,6 +14,8 @@ export type NicheConfig = {
   tradePlural: string;
   heroBadge: string;
   heroTitle: string;
+  /** When `companyName` is shown: optional template. Use `{companyName}` and `[[LOCATION]]` (highlighted). */
+  heroHeadlineWithCompany?: string;
   heroSubtitle: string;
   heroImages: string[];
   whyChooseImage: string;
@@ -40,7 +42,9 @@ const REVAMO: NicheConfig = {
   tradeSingular: "Slijtage Specialist",
   tradePlural: "Slijtage Oplossingen",
   heroBadge: "Specialisten in Slijtage Oplossingen",
-  heroTitle: "Specialisten in slijtage oplossingen",
+  heroTitle: "Vlamspuiten, lasercladden en precisiebewerking tegen slijtage en corrosie",
+  heroHeadlineWithCompany:
+    "{companyName} — vlamspuiten, lasercladden en precisiebewerking in [[LOCATION]] tegen slijtage en corrosie.",
   heroSubtitle:
     "Ontdek onze oplossingen voor functionele verbeteringen, reparaties en bewerkingen tegen slijtage, wrijving en corrosie.",
   heroImages: ["hero.jpg"],

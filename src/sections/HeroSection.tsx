@@ -15,6 +15,30 @@ type HeroSectionProps = {
   location?: string;
 };
 
+function HeadlineWithCompany({
+  template,
+  companyName,
+  location,
+}: {
+  template: string;
+  companyName: string;
+  location: string;
+}) {
+  const text = template.replaceAll("{companyName}", companyName);
+  if (!text.includes("[[LOCATION]]")) {
+    return <>{text}</>;
+  }
+  const [before, ...rest] = text.split("[[LOCATION]]");
+  const after = rest.join("[[LOCATION]]");
+  return (
+    <>
+      {before}
+      <span className="text-[var(--c1)]">{location}</span>
+      {after}
+    </>
+  );
+}
+
 export function HeroSection({ niche, config, companyName, location }: HeroSectionProps) {
   const heroImages = config.heroImages;
   const [heroImageIndex, setHeroImageIndex] = React.useState(0);
@@ -67,11 +91,19 @@ export function HeroSection({ niche, config, companyName, location }: HeroSectio
 
             <h1 className="text-3xl lg:text-5xl font-bold text-white leading-tight mb-6">
               {companyName ? (
-                <>
-                  {companyName} — {config.tradePlural.toLowerCase()} in{" "}
-                  <span className="text-[var(--c1)]">{location || "Meppel"}</span>. Fast response, tidy work,
-                  clear pricing.
-                </>
+                config.heroHeadlineWithCompany ? (
+                  <HeadlineWithCompany
+                    template={config.heroHeadlineWithCompany}
+                    companyName={companyName}
+                    location={location || "Meppel"}
+                  />
+                ) : (
+                  <>
+                    {companyName} — {config.tradePlural.toLowerCase()} in{" "}
+                    <span className="text-[var(--c1)]">{location || "Meppel"}</span>. Snel antwoord, netjes
+                    werk, heldere prijzen.
+                  </>
+                )
               ) : (
                 config.heroTitle
               )}
@@ -99,7 +131,7 @@ export function HeroSection({ niche, config, companyName, location }: HeroSectio
             <div className="flex items-center gap-8 pt-8 border-t border-slate-700/50">
               <div className="flex flex-col max-w-[200px]">
                 <p className="text-slate-200 italic text-sm mb-2">
-                  {`Best ${config.tradeSingular.toLowerCase()} I’ve ever used. Quick, clean and professional.`}
+                  De beste slijtagespecialist die ik ooit heb ingeschakeld. Snel, netjes en professioneel.
                 </p>
                 <div className="flex items-center gap-2">
                   <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center text-xs font-bold text-white">

@@ -1,4 +1,4 @@
-export type NicheId = "revamo" | (string & {});
+export type NicheId = "roadfix" | (string & {});
 
 export type NicheService = {
   title: string;
@@ -36,80 +36,103 @@ export type NicheConfig = {
   services: NicheService[];
 };
 
-const REVAMO: NicheConfig = {
-  id: "revamo",
-  companyName: "Revamo B.V.",
-  tradeSingular: "Slijtage Specialist",
-  tradePlural: "Slijtage Oplossingen",
-  heroBadge: "Specialisten in Slijtage Oplossingen",
-  heroTitle: "Vlamspuiten, lasercladden en precisiebewerking tegen slijtage en corrosie",
+const ROADFIX: NicheConfig = {
+  id: "roadfix",
+  companyName: "RoadFix Nederland B.V.",
+  tradeSingular: "Pechhulp & voertuigtransport",
+  tradePlural: "Pechhulp & voertuigtransport",
+  heroBadge: "24/7 landelijke dekking · vast tarief · eigen wagenpark",
+  heroTitle: "Pechhulp op de weg en professioneel ophalen na autoverkoop — door heel Nederland",
   heroHeadlineWithCompany:
-    "{companyName} — vlamspuiten, lasercladden en precisiebewerking in [[LOCATION]] tegen slijtage en corrosie.",
+    "{companyName} — snelle pechhulp en voertuigtransport met vast tarief in [[LOCATION]] en landelijk.",
   heroSubtitle:
-    "Ontdek onze oplossingen voor functionele verbeteringen, reparaties en bewerkingen tegen slijtage, wrijving en corrosie.",
-  heroImages: ["hero.jpg"],
-  whyChooseImage: "about.jpg",
-  ctaBandImage: "Naafhuis-scheepsschroef-608.jpg",
-  bottomCtaImage: "projectleider-thumb.jpg",
-  beforeAfter: { before: "adhesieve-slijtage.png", after: "maatherstel.png" },
+    "Transparante vaste prijzen zonder verrassingen. Band, accu, brandstof, motorstoring of veilig ophalen na verkoop — wij regelen het.",
+  heroImages: ["mass_car_transport_hero.webp"],
+  whyChooseImage: "rescue_fleet.webp",
+  ctaBandImage: "mass_car_transport_hero.webp",
+  bottomCtaImage: "pech.webp",
+  beforeAfter: { before: "pech.webp", after: "carsale.webp" },
   gallery: [
-    { id: "A", filename: "Chemische-industrie-170.jpg", alt: "Chemische industrie", location: "Meppel" },
-    { id: "B", filename: "Defensie-175.JPG", alt: "Defensie project", location: "Meppel" },
-    { id: "C", filename: "Landbouw-176.jpg", alt: "Landbouw toepassingen", location: "Meppel" },
-    { id: "D", filename: "Olie--Gas-.jpeg", alt: "Olie & Gas toepassingen", location: "Meppel" },
+    {
+      id: "A",
+      filename: "mass_car_transport_hero.webp",
+      alt: "Voertuigtransport en wagenpark",
+      location: "Nederland",
+    },
+    {
+      id: "B",
+      filename: "pech.webp",
+      alt: "Pechhulp onderweg",
+      location: "Snelwegen",
+    },
+    {
+      id: "C",
+      filename: "carsale.webp",
+      alt: "Ophalen na autoverkoop",
+      location: "Door het land",
+    },
+    {
+      id: "D",
+      filename: "rescue_fleet.webp",
+      alt: "Reddings- en sleepvloot",
+      location: "24/7 inzetbaar",
+    },
   ],
   projects: [
     {
-      img: "Naafhuis-scheepsschroef-608.jpg",
-      title: "Naafhuis Scheepsschroef",
-      loc: "Maritieme sector",
-      date: "Continu",
-      duration: "Op aanvraag",
-      highlights: ["Maatherstel", "Corrosiebescherming", "Slijtvast"],
-      alt: "Herstel van naafhuis scheepsschroef",
+      img: "pech.webp",
+      title: "Pechhulp A15 & A12",
+      loc: "Randstad & oostelijke corridors",
+      date: "Doorlopend",
+      duration: "Gemiddeld < 45 min",
+      highlights: ["Honderden interventies per maand", "Vast tarief", "Landelijke dekking"],
+      alt: "Pechhulp langs de snelweg",
     },
     {
-      img: "Windmolen-as-595.JPG",
-      title: "Windmolen As",
-      loc: "Duurzame energie",
-      date: "Continu",
-      duration: "Op aanvraag",
-      highlights: ["Lasercladden", "As-reparatie", "Lange levensduur"],
-      alt: "Reparatie en bescherming van windmolen as",
+      img: "carsale.webp",
+      title: "VW Golf Amsterdam → Utrecht",
+      loc: "Particuliere verkoop",
+      date: "2025",
+      duration: "Zelfde dag",
+      highlights: ["Sleuteloverdracht", "Veilig transport", "Koper tevreden"],
+      alt: "Ophalen verkochte personenauto",
     },
     {
-      img: "Tandwiel-as-519.JPG",
-      title: "Tandwiel As",
-      loc: "Aandrijftechniek",
-      date: "Continu",
-      duration: "Op aanvraag",
-      highlights: ["Vlamspuiten", "Precisie bewerking", "Maatherstel"],
-      alt: "Nauwkeurig herstel van tandwiel as",
+      img: "mass_car_transport_hero.webp",
+      title: "Tesla Model 3 Groningen → Den Haag",
+      loc: "Online verkoop",
+      date: "2025",
+      duration: "Geplande rit",
+      highlights: [">450 voertuigen in 2025", "Dealer & particulier", "Administratieve ondersteuning"],
+      alt: "Transport van elektrische auto",
     },
   ],
-  servicesHeading: "Welke technieken gebruiken we?",
+  servicesHeading: "Onze diensten & specialisaties",
   services: [
     {
-      title: "Vlamspuiten",
-      description: "Vlamspuiten, ook wel thermisch spuiten genoemd, is een techniek waarbij (plaatselijk) een deklaag op een onderdeel wordt aangebracht, om zodoende het onderdeel functioneel te verbeteren. Hiervoor gebruikt Revamo metalen, metaallegeringen...",
-      imageFilename: "vlamspuiter-thumb.jpg",
+      title: "Pechhulp op de weg (vast tarief)",
+      description:
+        "Snelle pechhulp voor bandenpech, accuproblemen, brandstoftekort, motorstoring en meer. Transparante vaste prijzen zonder verrassingen, ongeacht tijd of locatie in Nederland.",
+      imageFilename: "pech.webp",
       href: "#contact",
     },
     {
-      title: "Lasercladden",
-      description: "Lasercladden, ook wel Laser Metal Deposition (LMD) genoemd, is een nieuw proces waarbij een laser gebruikt wordt om een dunne laag van het werkstuk te smelten en te vermengen met een toegevoegd metaalpoeder. Hierdoor wordt een nieuwe laag...",
-      imageFilename: "projectleider-thumb.jpg",
+      title: "Ophalen na autoverkoop",
+      description:
+        "Professionele ophaalservice na particuliere of dealer verkoop: veilig transport naar de nieuwe eigenaar of opslag. Optioneel sleuteloverdracht en administratieve ondersteuning.",
+      imageFilename: "carsale.webp",
       href: "#contact",
     },
     {
-      title: "Bewerkingen",
-      description: "De vakmensen van Revamo hebben de beschikking over een breed machinepark. De combinatie van ervaren vakmensen met de juiste machines zorgt er voor dat kwalitatief hoogwaardige oplossingen geboden worden...",
-      imageFilename: "verspaner-thumb.jpg",
+      title: "Extra specialisaties",
+      description:
+        "24/7 landelijke dekking met eigen wagenpark, alternatief vervoer (taxi of leenauto) en kleine reparaties ter plaatse waar mogelijk.",
+      imageFilename: "rescue_fleet.webp",
       href: "#contact",
     },
   ],
 };
 
-export function getNicheConfig(niche?: string): NicheConfig {
-  return REVAMO;
+export function getNicheConfig(_niche?: string): NicheConfig {
+  return ROADFIX;
 }

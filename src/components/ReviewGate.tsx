@@ -6,9 +6,10 @@ import { Star } from "lucide-react";
 import { Button } from "./Button";
 import { cn } from "../lib/cn";
 
-const FEEDBACK_EMAIL = "quotes@diamondroofing.co.uk";
-const PHONE_NUMBER_RAW = "0522251941";
-const PHONE_NUMBER_DISPLAY = "0522 251 941";
+import { COMPANY_EMAIL, COMPANY_PHONE_DISPLAY, COMPANY_PHONE_TEL } from "../lib/company";
+
+const FEEDBACK_EMAIL = COMPANY_EMAIL;
+const PHONE_NUMBER_DISPLAY = COMPANY_PHONE_DISPLAY;
 
 function getGoogleReviewUrl(companyName: string) {
   const forced = process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL;
@@ -146,8 +147,8 @@ export function ReviewGate({ companyName = "Your business" }: { companyName?: st
                   <Button as="a" href={getGoogleReviewUrl(companyName)} target="_blank" rel="noreferrer">
                     Leave a Google review
                   </Button>
-                  <Button variant="outline" as="a" href={`tel:${PHONE_NUMBER_RAW}`}>
-                    Call us instead
+                  <Button variant="outline" as="a" href={`tel:${COMPANY_PHONE_TEL}`}>
+                    Liever bellen?
                   </Button>
                 </div>
               </div>
@@ -203,8 +204,8 @@ export function ReviewGate({ companyName = "Your business" }: { companyName?: st
                     <Button variant="outline" type="button" onClick={reset}>
                       Start over
                     </Button>
-                    <Button variant="white" as="a" href={`tel:${PHONE_NUMBER_RAW}`}>
-                      Call {PHONE_NUMBER_DISPLAY}
+                    <Button variant="white" as="a" href={`tel:${COMPANY_PHONE_TEL}`}>
+                      Bel {PHONE_NUMBER_DISPLAY}
                     </Button>
                   </div>
 
@@ -226,8 +227,8 @@ export function ReviewGate({ companyName = "Your business" }: { companyName?: st
                   <Button variant="outline" type="button" onClick={reset}>
                     Leave another rating
                   </Button>
-                  <Button as="a" href={`tel:${PHONE_NUMBER_RAW}`}>
-                    Call {PHONE_NUMBER_DISPLAY}
+                  <Button as="a" href={`tel:${COMPANY_PHONE_TEL}`}>
+                    Bel {PHONE_NUMBER_DISPLAY}
                   </Button>
                 </div>
               </div>

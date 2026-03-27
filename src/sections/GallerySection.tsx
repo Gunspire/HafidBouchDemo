@@ -5,8 +5,8 @@ import { NicheImage } from "../components/NicheImage";
 import { cn } from "../lib/cn";
 import { getNicheConfig, type NicheConfig } from "../lib/niches";
 
-export function GallerySection({ niche = "revamo", config }: { niche?: string; config?: NicheConfig }) {
-  const resolvedConfig = config ?? getNicheConfig("revamo");
+export function GallerySection({ niche = "roadfix", config }: { niche?: string; config?: NicheConfig }) {
+  const resolvedConfig = config ?? getNicheConfig("roadfix");
   const title = "Case studies in beeld";
 
   const tiles = resolvedConfig.gallery;

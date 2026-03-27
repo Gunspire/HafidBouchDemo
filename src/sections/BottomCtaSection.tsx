@@ -4,6 +4,11 @@ import React from "react";
 import { CheckCircle2, Mail, MessageCircle, Phone, Send, ShieldCheck } from "lucide-react";
 
 import { Button } from "../components/Button";
+import {
+  COMPANY_EMAIL,
+  COMPANY_PHONE_DISPLAY,
+  COMPANY_PHONE_TEL,
+} from "../lib/company";
 import { getNicheConfig, type NicheConfig } from "../lib/niches";
 
 export function BottomCtaSection({
@@ -33,7 +38,7 @@ export function BottomCtaSection({
     <section className="relative overflow-hidden py-16 lg:py-20">
       <div className="absolute inset-0">
         <img
-          src={`/niches/${encodeURIComponent(niche)}/${resolvedConfig.bottomCtaImage}`}
+          src={`/${resolvedConfig.bottomCtaImage}`}
           alt=""
           aria-hidden="true"
           className="h-full w-full object-cover"
@@ -57,7 +62,7 @@ export function BottomCtaSection({
 
             <div className="mt-8 grid sm:grid-cols-2 gap-4">
               <a
-                href="tel:0522251941"
+                href={`tel:${COMPANY_PHONE_TEL}`}
                 className="group rounded-2xl bg-white/10 border border-white/15 backdrop-blur px-5 py-4 hover:bg-white/15 transition"
               >
                 <div className="flex items-start gap-3">
@@ -65,21 +70,17 @@ export function BottomCtaSection({
                     <Phone className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <p className="text-white font-bold leading-tight">Bel direct</p>
-                    <p className="text-white/85 text-sm mt-1">0522 251 941</p>
+                    <p className="text-white font-bold leading-tight">Kantoorlijn</p>
+                    <p className="text-white/85 text-sm mt-1">{COMPANY_PHONE_DISPLAY}</p>
                     <p className="text-[color-mix(in_srgb,var(--c1)_65%,white)] text-xs mt-1">
-                      Bereikbaar tijdens kantooruren
+                      Ma–vr 09:00–17:00
                     </p>
                   </div>
                 </div>
               </a>
 
               <a
-                href={`https://wa.me/447700900000?text=${encodeURIComponent(
-                  `Hi ${resolvedCompanyName} — I'd like a free quote please.`
-                )}`}
-                target="_blank"
-                rel="noreferrer"
+                href={`tel:${COMPANY_PHONE_TEL}`}
                 className="group rounded-2xl bg-white/10 border border-white/15 backdrop-blur px-5 py-4 hover:bg-white/15 transition"
               >
                 <div className="flex items-start gap-3">
@@ -87,17 +88,17 @@ export function BottomCtaSection({
                     <MessageCircle className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <p className="text-white font-bold leading-tight">WhatsApp</p>
-                    <p className="text-white/85 text-sm mt-1">Quick photos & a rough estimate</p>
+                    <p className="text-white font-bold leading-tight">Spoeddienst 24/7</p>
+                    <p className="text-white/85 text-sm mt-1">{COMPANY_PHONE_DISPLAY}</p>
                     <p className="text-[color-mix(in_srgb,var(--c1)_65%,white)] text-xs mt-1">
-                      Typical reply within 1–2 hours
+                      Pechhulp en spoedtransport landelijk
                     </p>
                   </div>
                 </div>
               </a>
 
               <a
-                href="mailto:info@revamo.nl"
+                href={`mailto:${COMPANY_EMAIL}`}
                 className="group rounded-2xl bg-white/10 border border-white/15 backdrop-blur px-5 py-4 hover:bg-white/15 transition sm:col-span-2"
               >
                 <div className="flex items-start gap-3">
@@ -106,7 +107,7 @@ export function BottomCtaSection({
                   </div>
                   <div>
                     <p className="text-white font-bold leading-tight">E-mail</p>
-                    <p className="text-white/85 text-sm mt-1">info@revamo.nl</p>
+                    <p className="text-white/85 text-sm mt-1">{COMPANY_EMAIL}</p>
                     <p className="text-[color-mix(in_srgb,var(--c1)_65%,white)] text-xs mt-1">
                       Reactie binnen 1 werkdag
                     </p>
@@ -117,7 +118,7 @@ export function BottomCtaSection({
 
             <div className="mt-8 flex items-center gap-3 text-white/85">
               <ShieldCheck className="w-5 h-5 text-[color-mix(in_srgb,var(--c1)_65%,white)]" />
-              <span className="text-sm">Volledig gecertificeerd • Transparante communicatie • Heldere afspraken</span>
+              <span className="text-sm">Vast tarief • Landelijke dekking • Eigen wagenpark</span>
             </div>
           </div>
 
@@ -129,16 +130,16 @@ export function BottomCtaSection({
                     <div className="mx-auto w-14 h-14 rounded-full bg-green-100 flex items-center justify-center">
                       <CheckCircle2 className="w-7 h-7 text-green-600" />
                     </div>
-                    <h3 className="mt-5 text-2xl font-bold text-slate-900">Request sent</h3>
+                    <h3 className="mt-5 text-2xl font-bold text-slate-900">Aanvraag verzonden</h3>
                     <p className="mt-2 text-slate-600">
-                      Thanks — we’ll be in touch shortly to confirm details and arrange a visit.
+                      We nemen zo snel mogelijk contact met u op om de details af te stemmen.
                     </p>
                     <Button
                       variant="outline"
                       className="mt-6"
                       onClick={() => setFooterFormStatus("idle")}
                     >
-                      Send another request
+                      Nog een aanvraag
                     </Button>
                   </div>
                 ) : (
@@ -171,7 +172,7 @@ export function BottomCtaSection({
                             type="text"
                             required
                             className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:border-[var(--c1)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--c1)_25%,transparent)] outline-none transition-all bg-white"
-                            placeholder="Bijv. Meppel"
+                            placeholder="Bijv. Rotterdam"
                           />
                         </div>
                       </div>
@@ -221,7 +222,7 @@ export function BottomCtaSection({
                         <textarea
                           rows={4}
                           className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:border-[var(--c1)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--c1)_25%,transparent)] outline-none transition-all bg-white resize-none"
-                          placeholder="Beschrijf kort de situatie en om welk onderdeel het gaat."
+                          placeholder="Beschrijf locatie, kenteken en of het pech of een ophaalrit betreft."
                         />
                       </div>
 

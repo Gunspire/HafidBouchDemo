@@ -6,10 +6,8 @@ import { BadgeCheck, CheckCircle2, Phone, Star } from "lucide-react";
 import { Button } from "./Button";
 import { NicheImage } from "./NicheImage";
 import { cn } from "../lib/cn";
+import { COMPANY_PHONE_DISPLAY, COMPANY_PHONE_TEL } from "../lib/company";
 import type { NicheConfig } from "../lib/niches";
-
-const PHONE_NUMBER_DISPLAY = "0522 251 941";
-const PHONE_NUMBER_TEL = "0522251941";
 
 export function ProjectsHero({
   niche,
@@ -86,10 +84,10 @@ export function ProjectsHero({
                 size="lg"
                 className="border-white text-white hover:bg-white hover:text-slate-900"
                 as="a"
-                href={`tel:${PHONE_NUMBER_TEL}`}
+                href={`tel:${COMPANY_PHONE_TEL}`}
               >
                 <Phone className="w-5 h-5 mr-2" />
-                Call {PHONE_NUMBER_DISPLAY}
+                Bel {COMPANY_PHONE_DISPLAY}
               </Button>
             </div>
 

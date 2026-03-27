@@ -4,6 +4,7 @@ import { CheckCircle2, Clock, MapPin, Star } from "lucide-react";
 import { Button } from "../components/Button";
 import { BeforeAfterSlider } from "../components/BeforeAfterSlider";
 import { SectionHeading } from "../components/SectionHeading";
+import { COMPANY_PHONE_DISPLAY, COMPANY_PHONE_TEL } from "../lib/company";
 import { getNicheConfig, type NicheConfig } from "../lib/niches";
 
 export function BeforeAfterSection({
@@ -149,10 +150,10 @@ export function BeforeAfterSection({
 
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
               <Button as="a" href="#contact">
-                Get a Free Quote
+                Neem contact op
               </Button>
-              <Button variant="outline" as="a" href="tel:0522251941">
-                Bel 0522 251 941
+              <Button variant="outline" as="a" href={`tel:${COMPANY_PHONE_TEL}`}>
+                Bel {COMPANY_PHONE_DISPLAY}
               </Button>
             </div>
           </div>

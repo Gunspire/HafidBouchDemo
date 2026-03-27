@@ -2,6 +2,15 @@ import React from "react";
 import { Clock, MapPin, Phone, Mail } from "lucide-react";
 
 import { Logo } from "../components/Logo";
+import {
+  COMPANY_ADDRESS_LINE,
+  COMPANY_EMAIL,
+  COMPANY_KVK,
+  COMPANY_NAME,
+  COMPANY_PHONE_DISPLAY,
+  COMPANY_PHONE_TEL,
+  COMPANY_VESTIGINGSNUMMER,
+} from "../lib/company";
 import { getNicheConfig, type NicheConfig } from "../lib/niches";
 
 export function Footer({
@@ -37,16 +46,16 @@ export function Footer({
                 niche={niche}
                 logoUrl={logoUrl}
                 variant="default"
-                className="h-5 sm:h-6"
+                className="h-14 w-auto sm:h-[4.25rem] md:h-[4.5rem]"
               />
             </div>
             <p className="text-sm leading-relaxed mb-4 text-slate-600">
-              Specialisten in slijtage oplossingen.
+              Pechhulp tegen vast tarief en voertuigtransport na verkoop — snel, transparant en landelijk.
             </p>
           </div>
 
           <div>
-            <h4 className="text-slate-900 font-bold mb-4">Slijtage oplossingen</h4>
+            <h4 className="text-slate-900 font-bold mb-4">Diensten</h4>
             <ul className="space-y-2 text-sm">
               {resolvedConfig.services.slice(0, 6).map((s) => (
                 <li key={s.title}>
@@ -65,46 +74,44 @@ export function Footer({
             <h4 className="text-slate-900 font-bold mb-4">Contact</h4>
             <ul className="space-y-2 text-sm">
               <li className="flex items-center gap-2">
-                <MapPin className="w-4 h-4" /> Meppel
+                <MapPin className="w-4 h-4 shrink-0" /> {COMPANY_ADDRESS_LINE}
               </li>
               <li className="flex items-center gap-2">
-                <Phone className="w-4 h-4" /> 0522 251 941
+                <Phone className="w-4 h-4" /> {COMPANY_PHONE_DISPLAY}
               </li>
               <li className="flex items-center gap-2">
-                <Mail className="w-4 h-4" /> info@revamo.nl
+                <Mail className="w-4 h-4" /> {COMPANY_EMAIL}
               </li>
               <li className="flex items-center gap-2">
-                <Clock className="w-4 h-4" /> KvK: 04080846
+                <Clock className="w-4 h-4 shrink-0" />
+                <span>
+                  KvK {COMPANY_KVK} · vest. {COMPANY_VESTIGINGSNUMMER}
+                  <br />
+                  BV · 28 medewerkers
+                </span>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-slate-900 font-bold mb-4">Accreditaties</h4>
-            <div className="flex gap-4">
-              {["ISO 9001", "VCA"].map((label) => (
-                <div
-                  key={label}
-                  className="w-12 h-12 bg-slate-50 border border-slate-200 rounded flex items-center justify-center text-[10px] font-extrabold text-slate-700"
-                >
-                  {label}
-                </div>
-              ))}
-            </div>
+            <h4 className="text-slate-900 font-bold mb-4">Bereikbaarheid</h4>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              24/7 beschikbaar voor spoeddiensten. Kantoor ma–vr 09:00–17:00.
+            </p>
           </div>
         </div>
 
         <div className="border-t border-slate-200 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-600">
-          <p>© 2026 Revamo. Alle rechten voorbehouden.</p>
-          <div className="flex gap-6">
+          <p>© {new Date().getFullYear()} {COMPANY_NAME}. Alle rechten voorbehouden.</p>
+          <div className="flex flex-wrap gap-6">
             <a href="#" className="hover:text-slate-900">
-              Lees ons impressum
+              Impressum
             </a>
-            <a href="tel:0522251941" className="hover:text-slate-900">
-              0522 251 941
+            <a href={`tel:${COMPANY_PHONE_TEL}`} className="hover:text-slate-900">
+              {COMPANY_PHONE_DISPLAY}
             </a>
-            <a href="mailto:info@revamo.nl" className="hover:text-slate-900">
-              info@revamo.nl
+            <a href={`mailto:${COMPANY_EMAIL}`} className="hover:text-slate-900">
+              {COMPANY_EMAIL}
             </a>
             <a href="#contact" className="hover:text-slate-900">
               Adres & contact

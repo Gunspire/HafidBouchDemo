@@ -11,25 +11,25 @@ export function ReviewsSection({
   config?: NicheConfig;
   companyName?: string;
 }) {
-  const resolvedConfig = config ?? getNicheConfig("revamo");
+  const resolvedConfig = config ?? getNicheConfig("roadfix");
   const resolvedCompanyName = companyName?.trim() ? companyName.trim() : resolvedConfig.companyName;
   const reviews = [
     {
-      text: `${resolvedCompanyName} heeft een uitstekende oplossing geboden voor onze slijtageproblemen. Duidelijke communicatie en topkwaliteit!`,
+      text: `Vaste prijs zoals afgesproken — geen gedoe aan de telefoon. ${resolvedCompanyName} stond er snel bij langs de A15.`,
       author: "Jan Smit",
-      location: "Zwolle",
+      location: "Rotterdam",
       date: "2 weken geleden",
     },
     {
-      text: "Onze machineonderdelen gaan nu veel langer mee dankzij het lasercladden van Revamo. Zeer tevreden over de resultaten.",
+      text: "Auto na verkoop netjes opgehaald in Amsterdam en afgeleverd in Utrecht. Sleutels en papieren verliepen vlekkeloos.",
       author: "Pieter de Vries",
-      location: "Groningen",
+      location: "Utrecht",
       date: "1 maand geleden",
     },
     {
-      text: "Snel en vakkundig geholpen met maatherstel. Het onderdeel is weer als nieuw en kan direct terug in productie.",
+      text: "Online verkocht en toch zorgeloos transport nodig. Van Groningen naar Den Haag — communicatie helder en voertuig strak op tijd.",
       author: "Klaas de Boer",
-      location: "Meppel",
+      location: "Den Haag",
       date: "2 maanden geleden",
     },
   ];
@@ -58,8 +58,8 @@ export function ReviewsSection({
                     <span className="text-sm font-semibold text-slate-600">gemiddelde op Google</span>
                   </div>
                   <p className="text-sm text-slate-600 mt-1">
-                    <span className="font-semibold text-slate-900">120+ geverifieerde Google reviews</span> van
-                    klanten uit Meppel en omstreken.
+                    <span className="font-semibold text-slate-900">Positieve reviews</span> benadrukken de
+                    geen-gedoe aanpak bij pech en zorgvuldige afhandeling na verkoop.
                   </p>
                 </div>
               </div>

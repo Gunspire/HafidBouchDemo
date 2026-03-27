@@ -5,7 +5,6 @@ import { BadgeCheck, CheckCircle2, Star } from "lucide-react";
 
 import { Button } from "../components/Button";
 import { NicheImage } from "../components/NicheImage";
-import { cn } from "../lib/cn";
 import type { NicheConfig } from "../lib/niches";
 
 type HeroSectionProps = {
@@ -41,18 +40,11 @@ function HeadlineWithCompany({
 
 export function HeroSection({ niche, config, companyName, location }: HeroSectionProps) {
   const heroImages = config.heroImages;
-  const [heroImageIndex, setHeroImageIndex] = React.useState(0);
+  const heroFilename = heroImages[0] ?? "mass_car_transport_hero.webp";
 
   const [formStatus, setFormStatus] = React.useState<"idle" | "submitting" | "success">(
     "idle"
   );
-
-  React.useEffect(() => {
-    const id = window.setInterval(() => {
-      setHeroImageIndex((i) => (i + 1) % heroImages.length);
-    }, 5000);
-    return () => window.clearInterval(id);
-  }, [heroImages.length]);
 
   const handleQuoteSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -65,19 +57,13 @@ export function HeroSection({ niche, config, companyName, location }: HeroSectio
   return (
     <section className="relative pt-12 pb-20 lg:pt-24 lg:pb-24 overflow-hidden">
       <div className="absolute inset-0 z-0">
-        {heroImages.map((filename, idx) => (
-          <NicheImage
-            key={filename}
-            niche={niche}
-            src={filename}
-            alt=""
-            aria-hidden="true"
-            className={cn(
-              "absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out",
-              idx === heroImageIndex ? "opacity-100" : "opacity-0"
-            )}
-          />
-        ))}
+        <NicheImage
+          niche={niche}
+          src={heroFilename}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
         <div className="absolute inset-0 bg-slate-900/50 bg-gradient-to-r from-slate-900/70 to-slate-900/30"></div>
       </div>
 
@@ -95,12 +81,12 @@ export function HeroSection({ niche, config, companyName, location }: HeroSectio
                   <HeadlineWithCompany
                     template={config.heroHeadlineWithCompany}
                     companyName={companyName}
-                    location={location || "Meppel"}
+                    location={location || "Rotterdam"}
                   />
                 ) : (
                   <>
                     {companyName} — {config.tradePlural.toLowerCase()} in{" "}
-                    <span className="text-[var(--c1)]">{location || "Meppel"}</span>. Snel antwoord, netjes
+                    <span className="text-[var(--c1)]">{location || "Rotterdam"}</span>. Snel antwoord, netjes
                     werk, heldere prijzen.
                   </>
                 )
@@ -122,22 +108,22 @@ export function HeroSection({ niche, config, companyName, location }: HeroSectio
                 size="lg"
                 className="border-white text-white hover:bg-white hover:text-slate-900"
                 as="a"
-                href="#projects"
+                href="#reviews"
               >
-                Case studies
+                Reviews
               </Button>
             </div>
 
             <div className="flex items-center gap-8 pt-8 border-t border-slate-700/50">
               <div className="flex flex-col max-w-[200px]">
                 <p className="text-slate-200 italic text-sm mb-2">
-                  De beste slijtagespecialist die ik ooit heb ingeschakeld. Snel, netjes en professioneel.
+                  Geen gedoe bij pech langs de A12 — vaste prijs zoals afgesproken. Top service.
                 </p>
                 <div className="flex items-center gap-2">
                   <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center text-xs font-bold text-white">
-                    J
+                    M
                   </div>
-                  <span className="text-slate-400 text-xs font-bold">James D.</span>
+                  <span className="text-slate-400 text-xs font-bold">Marieke V.</span>
                 </div>
               </div>
               <div className="h-8 w-px bg-slate-700"></div>
@@ -147,7 +133,7 @@ export function HeroSection({ niche, config, companyName, location }: HeroSectio
                     <Star key={i} className="w-4 h-4 fill-current" />
                   ))}
                 </div>
-                <span className="text-slate-300 text-sm">4.9/5 from 120+ reviews</span>
+                <span className="text-slate-300 text-sm">4,9/5 — klanten waarderen snelheid & transparantie</span>
               </div>
             </div>
           </div>
@@ -226,7 +212,7 @@ export function HeroSection({ niche, config, companyName, location }: HeroSectio
                     <textarea
                       rows={3}
                       className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all resize-none"
-                      placeholder="Beschrijf kort uw uitdaging..."
+                      placeholder="Beschrijf kort pech of ophaalrit (locatie, kenteken)…"
                     ></textarea>
                   </div>
 

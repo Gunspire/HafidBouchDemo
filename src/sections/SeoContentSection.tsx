@@ -81,7 +81,7 @@ export function SeoContentSection() {
                   },
                   {
                     t: "Local intent",
-                    d: "Meppel en omliggende regio's.",
+                    d: "Rotterdam en landelijk in heel Nederland.",
                   },
                   {
                     t: "Proof intent",

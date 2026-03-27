@@ -36,9 +36,9 @@ type QuotePreviewPayload = {
 const QUOTE_PREVIEW_STORAGE_KEY = "demo_quote_preview_v1";
 
 const COMPANY = {
-  phoneDisplay: "0522 251 941",
-  phoneRaw: "0522251941",
-  email: "quotes@diamondroofing.co.uk",
+  phoneDisplay: "085 - 123 4567",
+  phoneRaw: "+31851234567",
+  email: "info@roadfix.nl",
 };
 
 /**

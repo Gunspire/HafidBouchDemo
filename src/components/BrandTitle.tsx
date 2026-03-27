@@ -40,11 +40,11 @@ export function BrandTitle() {
 
     const segments = pathname.split("/").filter(Boolean);
     const nicheFromPath = segments.length >= 1 && !RESERVED_TOP_LEVEL_ROUTES.has(segments[0]) ? segments[0] : "";
-    const niche = nicheFromPath || searchParams.get("ni")?.trim() || "revamo";
+    const niche = nicheFromPath || searchParams.get("ni")?.trim() || "roadfix";
 
     const config = getNicheConfig(niche);
     const companyName = searchParams.get("n")?.trim() || config.companyName;
-    const place = searchParams.get("l")?.trim() || "Meppel";
+    const place = searchParams.get("l")?.trim() || "Rotterdam";
 
     // Prefer trade wording for known niches; fall back to humanised slug.
     const nicheLabel =
@@ -55,7 +55,8 @@ export function BrandTitle() {
       niche === "window-cleaners" ||
       niche === "gutter-cleaners" ||
       niche === "roofcleaning" ||
-      niche === "roof-cleaning"
+      niche === "roof-cleaning" ||
+      niche === "roadfix"
         ? config.tradePlural
         : titleCaseFromSlug(niche);
 

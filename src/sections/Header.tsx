@@ -3,12 +3,13 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { ChevronDown, Menu, Phone, Star, X } from "lucide-react";
+import { ChevronDown, Menu, Phone, X } from "lucide-react";
 
 import { Button } from "../components/Button";
 import { Logo } from "../components/Logo";
 import { getNicheConfig } from "../lib/niches";
 import { withBrandQuery } from "../lib/brand";
+import { COMPANY_PHONE_DISPLAY, COMPANY_PHONE_TEL } from "../lib/company";
 
 function safeLogoUrl(raw: string | null) {
   const v = (raw ?? "").trim();
@@ -50,7 +51,7 @@ export function Header() {
   const isNicheRoute = segments.length >= 1 && !reservedTopLevelRoutes.has(segments[0]);
   const nicheFromPath = isNicheRoute ? segments[0] : undefined;
   const nicheFromQuery = searchParams.get("ni")?.trim() || undefined;
-  const effectiveNiche = (nicheFromPath || nicheFromQuery || "roofer").toLowerCase();
+  const effectiveNiche = (nicheFromPath || nicheFromQuery || "roadfix").toLowerCase();
   const niche = effectiveNiche;
 
   const onHome = Boolean(nicheFromPath) && segments.length === 1;
@@ -129,19 +130,19 @@ export function Header() {
 
   const servicesItems = [
     {
-      label: "Vlamspuiten",
-      href: branded("/vlamspuiten"),
-      desc: "Thermisch spuiten met metalen en legeringen",
+      label: "Pechhulp op de weg",
+      href: branded(`${homeBaseHref}#services`),
+      desc: "Vast tarief — band, accu, brandstof, motor en meer",
     },
     {
-      label: "Lasercladden",
-      href: branded("/lasercladden"),
-      desc: "Laser Metal Deposition (LMD) voor het versmelten en mengen",
+      label: "Ophalen na autoverkoop",
+      href: branded(`${homeBaseHref}#services`),
+      desc: "Veilig transport naar koper of opslag",
     },
     {
-      label: "Bewerkingen",
-      href: branded("/bewerkingen"),
-      desc: "Machinale bewerkingen met een geavanceerd machinepark",
+      label: "Extra specialisaties",
+      href: branded(`${homeBaseHref}#faq`),
+      desc: "Alternatief vervoer en kleine reparaties ter plaatse",
     },
   ];
 
@@ -156,10 +157,10 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-200 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
+        <div className="flex justify-between items-center min-h-[5.25rem] sm:min-h-[5.5rem] py-2 sm:py-2.5">
           <div className="flex items-center gap-2">
             <Link href={branded(homeBaseHref)} className="flex items-center">
-              <Logo niche={niche} logoUrl={logoUrl} className="h-5 sm:h-6" />
+              <Logo niche={niche} logoUrl={logoUrl} className="h-14 w-auto sm:h-[4.25rem] md:h-[4.5rem]" />
               <span className="sr-only">{companyName}</span>
             </Link>
           </div>
@@ -261,18 +262,8 @@ export function Header() {
           </nav>
 
           <div className="hidden md:flex items-center gap-6">
-            <div className="flex flex-col items-end">
-              <span className="text-xs text-slate-500 font-medium">Vragen?</span>
-              <a
-                href="tel:0522251941"
-                className="flex items-center gap-2 text-lg font-bold text-slate-900 hover:text-[var(--c1)] transition-colors"
-              >
-                <Phone className="w-5 h-5 text-[var(--c1)]" />
-                Bel 0522 251 941
-              </a>
-            </div>
             <Button as="a" href={onHome ? "#contact" : branded(`${homeBaseHref}#contact`)}>
-              Offerte aanvragen
+              Contact opnemen
             </Button>
           </div>
 
@@ -302,7 +293,7 @@ export function Header() {
 
             <div className="pt-2">
               <div className="text-xs font-extrabold tracking-wider text-slate-500 uppercase mb-2">
-                Slijtage oplossingen
+                Onze diensten
               </div>
               <div className="flex flex-col">
                 {servicesItems.map((it) => (
@@ -337,13 +328,13 @@ export function Header() {
             </div>
 
             <a
-              href="tel:0522251941"
+              href={`tel:${COMPANY_PHONE_TEL}`}
               className="flex items-center gap-2 text-blue-600 font-bold py-2"
             >
-              <Phone className="w-5 h-5" /> Vragen? Bel 0522 251 941
+              <Phone className="w-5 h-5" /> Vragen? Bel {COMPANY_PHONE_DISPLAY}
             </a>
             <Button as="a" href={onHome ? "#contact" : branded(`${homeBaseHref}#contact`)} className="w-full">
-              Offerte aanvragen
+              Contact opnemen
             </Button>
           </div>
         </div>

@@ -4,6 +4,7 @@ import React from "react";
 import { CheckCircle2, Mail, MessageCircle, Phone, Send, X } from "lucide-react";
 
 import { Button } from "../components/Button";
+import { COMPANY_EMAIL, COMPANY_PHONE_TEL } from "../lib/company";
 import { getNicheConfig, type NicheConfig } from "../lib/niches";
 
 export function ChatWidget({
@@ -35,10 +36,10 @@ export function ChatWidget({
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="text-sm font-semibold text-white/80">
-                    {resolvedCompanyName} Live Help
+                    {resolvedCompanyName} — hulp
                   </p>
-                  <p className="text-lg font-bold leading-tight">How can we help?</p>
-                  <p className="text-xs text-white/80 mt-1">Typical reply within 1 hour (Mon–Fri)</p>
+                  <p className="text-lg font-bold leading-tight">Waarmee kunnen we helpen?</p>
+                  <p className="text-xs text-white/80 mt-1">Reactie meestal binnen 1 uur (ma–vr)</p>
                 </div>
                 <button
                   type="button"
@@ -57,16 +58,16 @@ export function ChatWidget({
                   <div className="mx-auto w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
                     <CheckCircle2 className="w-6 h-6 text-green-600" />
                   </div>
-                  <p className="mt-4 text-lg font-bold text-slate-900">Message received</p>
+                  <p className="mt-4 text-lg font-bold text-slate-900">Bericht ontvangen</p>
                   <p className="mt-2 text-sm text-slate-600">
-                    Thanks — we’ll get back to you shortly. If it’s urgent, please call us now.
+                    We reageren zo snel mogelijk. Bij spoed: bel direct.
                   </p>
                   <div className="mt-5 flex gap-3 justify-center">
-                    <Button variant="outline" as="a" href="tel:0522251941" className="text-sm">
+                    <Button variant="outline" as="a" href={`tel:${COMPANY_PHONE_TEL}`} className="text-sm">
                       <Phone className="w-4 h-4 mr-2" /> Bel
                     </Button>
                     <Button variant="outline" className="text-sm" onClick={() => setChatStatus("idle")}>
-                      New message
+                      Nieuw bericht
                     </Button>
                   </div>
                 </div>
@@ -88,12 +89,12 @@ export function ChatWidget({
                   <form onSubmit={handleChatSubmit} className="space-y-3">
                     <div className="grid grid-cols-2 gap-3">
                       <div className="space-y-1">
-                        <label className="text-xs font-semibold text-slate-600">Name</label>
+                        <label className="text-xs font-semibold text-slate-600">Naam</label>
                         <input
                           required
                           type="text"
                           className="w-full px-3 py-2 rounded-lg border border-slate-200 focus:border-[var(--c1)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--c1)_25%,transparent)] outline-none transition text-sm"
-                          placeholder="Your name"
+                          placeholder="Uw naam"
                         />
                       </div>
                       <div className="space-y-1">
@@ -102,59 +103,59 @@ export function ChatWidget({
                           required
                           type="text"
                           className="w-full px-3 py-2 rounded-lg border border-slate-200 focus:border-[var(--c1)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--c1)_25%,transparent)] outline-none transition text-sm"
-                          placeholder="SW1A 1AA"
+                          placeholder="3039 AA"
                         />
                       </div>
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-xs font-semibold text-slate-600">Phone (preferred)</label>
+                      <label className="text-xs font-semibold text-slate-600">Telefoon</label>
                       <input
                         required
                         type="tel"
                         className="w-full px-3 py-2 rounded-lg border border-slate-200 focus:border-[var(--c1)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--c1)_25%,transparent)] outline-none transition text-sm"
-                        placeholder="07700 900000"
+                        placeholder="06 12345678"
                       />
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-xs font-semibold text-slate-600">Message</label>
+                      <label className="text-xs font-semibold text-slate-600">Bericht</label>
                       <textarea
                         required
                         rows={3}
                         className="w-full px-3 py-2 rounded-lg border border-slate-200 focus:border-[var(--c1)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--c1)_25%,transparent)] outline-none transition text-sm resize-none"
-                        placeholder="Tell us what’s going on (and how urgent it is)."
+                        placeholder="Pech of ophaalrit? Locatie en kenteken vermelden."
                       />
                     </div>
 
                     <div className="flex items-center justify-between gap-3 pt-1">
                       <div className="flex items-center gap-3 text-xs text-slate-500">
                         <a
-                          href="mailto:quotes@diamondroofing.co.uk"
+                          href={`mailto:${COMPANY_EMAIL}`}
                           className="inline-flex items-center gap-1 hover:text-slate-700"
                         >
-                          <Mail className="w-3.5 h-3.5" /> Email
+                          <Mail className="w-3.5 h-3.5" /> E-mail
                         </a>
                         <a
-                          href="tel:0522251941"
+                          href={`tel:${COMPANY_PHONE_TEL}`}
                           className="inline-flex items-center gap-1 hover:text-slate-700"
                         >
-                          <Phone className="w-3.5 h-3.5" /> Call
+                          <Phone className="w-3.5 h-3.5" /> Bellen
                         </a>
                       </div>
 
                       <Button type="submit" disabled={chatStatus === "submitting"} className="text-sm">
                         {chatStatus === "submitting" ? (
-                          "Sending..."
+                          "Verzenden..."
                         ) : (
                           <>
-                            <Send className="w-4 h-4 mr-2" /> Send
+                            <Send className="w-4 h-4 mr-2" /> Versturen
                           </>
                         )}
                       </Button>
                     </div>
                     <p className="text-[11px] text-slate-400">
-                      This chat sends an enquiry form — no live agent is required.
+                      Dit formulier is een aanvraag — geen live chat vereist.
                     </p>
                   </form>
                 </>

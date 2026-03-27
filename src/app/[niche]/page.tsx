@@ -1,7 +1,6 @@
 import React from "react";
 
 import { Reveal } from "../../components/Reveal";
-import { BeforeAfterSection } from "../../sections/BeforeAfterSection";
 import { BottomCtaSection } from "../../sections/BottomCtaSection";
 import { ChatWidget } from "../../sections/ChatWidget";
 import { CtaBand } from "../../sections/CtaBand";
@@ -9,7 +8,6 @@ import { FaqSection } from "../../sections/FaqSection";
 import { Footer } from "../../sections/Footer";
 import { GallerySection } from "../../sections/GallerySection";
 import { HeroSection } from "../../sections/HeroSection";
-import { ProjectsSection } from "../../sections/ProjectsSection";
 import { ReviewsSection } from "../../sections/ReviewsSection";
 import { ServiceAreaSection } from "../../sections/ServiceAreaSection";
 import { ServicesSection } from "../../sections/ServicesSection";
@@ -35,7 +33,7 @@ export default async function NicheHome({ params, searchParams }: PageProps) {
 
   const brand = parseBrand(sp, { fallbackNiche: niche });
   const companyName = brand.companyName || config.companyName;
-  const location = brand.location || "Meppel";
+  const location = brand.location || "Rotterdam";
 
   return (
     <div className="min-h-screen bg-slate-50 font-sans">
@@ -49,9 +47,6 @@ export default async function NicheHome({ params, searchParams }: PageProps) {
       </Reveal>
       <Reveal>
         <ServicesSection niche={niche} config={config} />
-      </Reveal>
-      <Reveal>
-        <ProjectsSection niche={niche} config={config} />
       </Reveal>
       <Reveal>
         <ReviewsSection config={config} companyName={companyName} />

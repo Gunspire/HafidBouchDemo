@@ -2,6 +2,7 @@ import React from "react";
 
 import { Button } from "../components/Button";
 import { SectionHeading } from "../components/SectionHeading";
+import { COMPANY_PHONE_DISPLAY, COMPANY_PHONE_TEL } from "../lib/company";
 import { getNicheConfig, type NicheConfig } from "../lib/niches";
 
 export function ServiceAreaSection({
@@ -12,37 +13,32 @@ export function ServiceAreaSection({
   location?: string;
 }) {
   const resolvedConfig = config ?? getNicheConfig("roofer");
-  const resolvedLocation = location?.trim() ? location.trim() : "Meppel";
-  const mapQuery = `${resolvedLocation}, Nederland`;
+  const resolvedLocation = location?.trim() ? location.trim() : "Rotterdam";
+  const mapQuery = "Industrieweg 45, 3044 AT Rotterdam, Nederland";
   return (
     <section className="bg-white py-16 lg:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-10 items-start">
           <div>
             <SectionHeading subtitle="Werkgebied">
-              {resolvedLocation} & omliggende regio's
+              Vestiging {resolvedLocation} · inzet heel Nederland
             </SectionHeading>
 
             <p className="text-slate-600 text-lg leading-relaxed mb-6">
-              Wij zijn gevestigd in {resolvedLocation} en bedienen doorgaans klanten{" "}
-              <span className="font-semibold text-slate-900">in heel Nederland</span> voor{" "}
-              {resolvedConfig.tradePlural.toLowerCase()} inclusief{" "}
+              Onze hoofdvestiging staat in Rotterdam; pechhulp en ophaalritten rijden we{" "}
+              <span className="font-semibold text-slate-900">landelijk</span>, onder meer langs drukke corridors zoals de{" "}
+              <span className="font-semibold text-slate-900">A15 en A12</span>. Diensten:{" "}
               <span className="font-semibold text-slate-900">
-                {resolvedConfig.services.slice(0, 4).map((s) => s.title).join(", ")}
-              </span>{" "}
-              en meer.
+                {resolvedConfig.services.map((s) => s.title).join(", ")}
+              </span>
+              .
             </p>
 
             <div className="mb-8 max-w-sm">
               {[
                 {
-                  title: "Noord & Oost",
-                  items: [
-                    "Groningen",
-                    "Friesland",
-                    "Drenthe",
-                    "Overijssel",
-                  ],
+                  title: "Voorbeelden van inzet",
+                  items: ["Amsterdam – Utrecht (ophalen)", "Groningen – Den Haag (transport)", "Snelweg A12 / A15 (pech)"],
                 },
               ].map((block) => (
                 <div
@@ -66,8 +62,8 @@ export function ServiceAreaSection({
               <Button as="a" href="#contact">
                 Controleer beschikbaarheid
               </Button>
-              <Button variant="outline" as="a" href="tel:0522251941">
-                Bel 0522 251 941
+              <Button variant="outline" as="a" href={`tel:${COMPANY_PHONE_TEL}`}>
+                Bel {COMPANY_PHONE_DISPLAY}
               </Button>
             </div>
           </div>

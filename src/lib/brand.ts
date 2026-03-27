@@ -31,7 +31,7 @@ export type BrandState = {
 };
 
 export function parseBrand(sp: SearchParamsRecord, opts?: { fallbackNiche?: string }): BrandState {
-  const fallbackNiche = opts?.fallbackNiche ?? "revamo";
+  const fallbackNiche = opts?.fallbackNiche ?? "roadfix";
   const niche = first(sp.ni).trim() || fallbackNiche;
 
   const companyName = first(sp.n).trim() || undefined;

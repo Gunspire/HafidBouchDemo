@@ -30,7 +30,7 @@ export function Logo({
         src={logoUrl}
         alt={alt}
         className={cn(
-          "h-9 w-auto",
+          "h-14 w-auto sm:h-[4.25rem]",
           variant === "inverse" ? "brightness-0 invert" : undefined,
           className
         )}
@@ -44,10 +44,10 @@ export function Logo({
 
   return (
     <img
-      src="/logo.png"
+      src="/logo.webp"
       alt={alt}
       className={cn(
-        "h-9 w-auto",
+        "h-14 w-auto sm:h-[4.25rem]",
         variant === "inverse" ? "brightness-0 invert" : undefined,
         className
       )}

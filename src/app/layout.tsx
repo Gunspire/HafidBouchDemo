@@ -8,8 +8,9 @@ import { BrandTitle } from "../components/BrandTitle";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Trade Demo Engine",
-  description: "Stateless URL-driven demo sites for local service businesses.",
+  title: "RoadFix Nederland B.V.",
+  description:
+    "Pechhulp op de weg tegen vast tarief en professioneel ophalen na autoverkoop — landelijk, 24/7 spoeddienst.",
 };
 
 export default function RootLayout({
@@ -18,7 +19,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="nl" className="scroll-smooth">
       <body className={inter.className}>
         <Suspense fallback={null}>
           <Header />

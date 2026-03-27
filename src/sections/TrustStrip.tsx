@@ -1,26 +1,17 @@
 import React from "react";
-import {
-  Award,
-  BadgeCheck,
-  Building2,
-  CheckCircle2,
-  HardHat,
-  ShieldCheck,
-  ThumbsUp,
-} from "lucide-react";
-import { getNicheConfig, type NicheConfig } from "../lib/niches";
+import { Award, BadgeCheck, Building2, CheckCircle2, ShieldCheck } from "lucide-react";
+import type { NicheConfig } from "../lib/niches";
 
-export function TrustStrip({ config }: { config?: NicheConfig }) {
-  const resolvedConfig = config ?? getNicheConfig("roofer");
+export function TrustStrip(_props: { config?: NicheConfig }) {
   const items: Array<
     | { text: string; icon: React.ComponentType<{ className?: string }> }
     | { text: string; imageSrc: string; imageAlt: string }
   > = [
-    { icon: ShieldCheck, text: "Gecertificeerd Specialist" },
-    { icon: BadgeCheck, text: "Hoogwaardige Kwaliteit" },
-    { icon: Award, text: "Jarenlange Ervaring" },
-    { icon: Building2, text: "Geavanceerd Machinepark" },
-    { icon: CheckCircle2, text: "Snelle Doorlooptijden" },
+    { icon: ShieldCheck, text: "Vast tarief — geen verrassingen" },
+    { icon: BadgeCheck, text: "24/7 spoeddiensten" },
+    { icon: Award, text: "Eigen wagenpark" },
+    { icon: Building2, text: "Landelijke dekking" },
+    { icon: CheckCircle2, text: "Snelle pechhulp & transport" },
   ];
 
   return (

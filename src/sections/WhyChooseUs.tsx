@@ -28,18 +28,19 @@ export function WhyChooseUs({
         <div className="grid lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-7">
             <SectionHeading subtitle={`Waarom ${companyName || config.companyName}`} className="mb-8">
-              Kwaliteit & Vertrouwen
+              Betrouwbaar op de weg
             </SectionHeading>
 
             <p className="text-slate-600 leading-relaxed text-base md:text-lg max-w-2xl">
-              Hoogwaardige bewerkingen, transparante communicatie en een team waarop u kunt bouwen.
+              Klantgerichte diensten met focus op snelheid, transparantie en vast tarief — van pechhulp tot zorgvuldig
+              voertuigtransport na verkoop.
             </p>
 
             <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl">
               {[
-                { value: "40+", label: "Jaren ervaring", icon: Award },
-                { value: "10k+", label: "Onderdelen hersteld", icon: Building2 },
-                { value: "ISO", label: "Gecertificeerd", icon: Star },
+                { value: "28", label: "Medewerkers", icon: Award },
+                { value: "450+", label: "Voertuigen opgehaald (2025)", icon: Building2 },
+                { value: "2022", label: "Opgericht (BV)", icon: Star },
               ].map((s) => (
                 <div
                   key={s.label}
@@ -63,9 +64,9 @@ export function WhyChooseUs({
                     <ShieldCheck className="w-5 h-5 text-[var(--c1)]" />
                   </div>
                   <div>
-                    <p className="font-bold text-slate-900">Volledig gecertificeerd</p>
+                    <p className="font-bold text-slate-900">Landelijke dekking</p>
                     <p className="text-slate-600 text-sm mt-1">
-                      Onze processen voldoen aan strenge kwaliteitseisen voor een betrouwbaar resultaat.
+                      Eigen wagenpark inzetbaar door heel Nederland, inclusief snelle inzet langs onder meer de A15 en A12.
                     </p>
                   </div>
                 </div>
@@ -77,9 +78,9 @@ export function WhyChooseUs({
                     <BadgeCheck className="w-5 h-5 text-[var(--c1)]" />
                   </div>
                   <div>
-                    <p className="font-bold text-slate-900">Kwaliteitsgarantie</p>
+                    <p className="font-bold text-slate-900">Vast tarief</p>
                     <p className="text-slate-600 text-sm mt-1">
-                      Elk bewerkt onderdeel ondergaat uitgebreide controles voordat het wordt afgeleverd.
+                      Heldere prijzen voor pechhulp — geen verrassingen door tijdstip of locatie binnen Nederland.
                     </p>
                   </div>
                 </div>
@@ -91,9 +92,10 @@ export function WhyChooseUs({
                     <CheckCircle2 className="w-5 h-5 text-[var(--c1)]" />
                   </div>
                   <div>
-                    <p className="font-bold text-slate-900">Geen verrassingen</p>
+                    <p className="font-bold text-slate-900">Ophaalservice na verkoop</p>
                     <p className="text-slate-600 text-sm mt-1">
-                      Heldere offertes en transparante communicatie gedurende het hele traject.
+                      Veilig transport voor particulier en dealer, met optionele sleuteloverdracht en administratieve
+                      ondersteuning.
                     </p>
                   </div>
                 </div>
@@ -105,9 +107,9 @@ export function WhyChooseUs({
                     <Clock className="w-5 h-5 text-[var(--c1)]" />
                   </div>
                   <div>
-                    <p className="font-bold text-slate-900">Korte doorlooptijden</p>
+                    <p className="font-bold text-slate-900">Alternatief vervoer</p>
                     <p className="text-slate-600 text-sm mt-1">
-                      Wij begrijpen dat stilstand geld kost en zorgen voor een snelle afhandeling.
+                      Waar nodig regelen we taxi of leenauto, en voeren we kleine reparaties ter plaatse uit als dat kan.
                     </p>
                   </div>
                 </div>
